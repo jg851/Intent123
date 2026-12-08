@@ -72,6 +72,21 @@ fun MainScreen(modifier: Modifier = Modifier) {
         }) {
             Text("開啟 靜宜大學 首頁")
         }
+
+        Spacer(modifier = Modifier.height(16.dp))
+        // 郵件主旨
+        val subject = Uri.encode("測試信")
+        // 郵件本文
+        val body = Uri.encode("子青老師您好：\n\n我是修習 Android App 課程的學生")
+        Button(onClick = {
+            val intent = Intent().apply {
+                action = Intent.ACTION_SENDTO
+                data = Uri.parse("mailto:tcyang@gm.pu.edu.tw?subject=$subject&body=$body")
+            }
+            context.startActivity(intent)
+        }) {
+            Text("寄信給 子青老師")
+        }
     }
 }
 
